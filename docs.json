@@ -63,6 +63,12 @@
         ]
       },
       {
+        "group": "App de Conciliação",
+        "pages": [
+          "conciliacao/come-cotas"
+        ]
+      },
+      {
         "group": "App de Pricing",
         "pages": [
           "pricing/aprovar-pmt-agente-fiduciario",
