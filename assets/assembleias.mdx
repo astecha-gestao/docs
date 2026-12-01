@@ -1,0 +1,111 @@
+---
+title: "Ver as assembleias do dia de CRI e CRA"
+sidebarTitle: "Assembleias"
+description: "Como usar a tela Assembleias do Assets: os documentos de CRI e CRA publicados no FNET em um dia, a categoria de cada um e os títulos afetados."
+icon: "stamp"
+---
+
+A tela **Assembleias** mostra os documentos de CRI e CRA publicados no FNET em um dia. Cada linha é um documento: ata, edital de convocação, não instalação ou fato relevante. Para cada um você vê a operação, a categoria e os títulos afetados.
+
+<Info>
+  **Onde fica:** em **Assets → Assembleias**, no menu logo depois da **Agenda**.
+</Info>
+
+## Escolher o dia
+
+A tela abre na **data de publicação** de hoje.
+
+- As setas **‹** e **›** andam um dia útil para trás ou para frente.
+- O seletor **Data de publicação** vai a qualquer dia, fim de semana incluído.
+
+<Note>
+  As setas pulam sábado e domingo, mas não pulam feriado. Em um feriado a tela pode vir vazia.
+</Note>
+
+Se o dia não tem publicação, a tela diz qual foi o último dia com documentos. Clique em **Ir para o último dia com publicação** para ir até ele.
+
+Acima da tabela, o texto **Publicadas em** mostra a data e quantos documentos saíram. Com filtro, ele mostra quantos sobraram do total. Por exemplo: **12 de 88 documentos**.
+
+## Filtrar
+
+São três filtros:
+
+| Filtro | O que faz |
+|---|---|
+| **Categoria** | Mostra só os documentos de uma ou mais categorias. |
+| **Securitizadora** | Mostra só os documentos de uma securitizadora. Ao lado do nome vem quantos documentos ela tem no dia. |
+| **Todos / CRI / CRA** | Mostra só os documentos de CRI ou só os de CRA. |
+
+Se nenhum documento sobra, clique em **Limpar filtros**.
+
+<Tip>
+  O dia e os filtros ficam no endereço da página. Copie o link para mandar a mesma lista a outra pessoa. Com um documento aberto, o link leva direto a ele.
+</Tip>
+
+## As colunas
+
+| Coluna | O que mostra |
+|---|---|
+| **Publicação** | A hora em que o documento saiu no FNET. |
+| **Documento** | O tipo: ata, edital de convocação, não instalação ou fato relevante. |
+| **Securitizadora** | Quem emitiu o título. |
+| **Operação** | A emissão e as séries citadas. Embaixo, o devedor, quando a tela sabe quem é. |
+| **Categorias** | Os assuntos do documento, em selos. |
+| **Títulos** | Quantos títulos o documento afeta. |
+| **Data da assembleia** | O dia da reunião. É diferente do dia em que o documento foi publicado. |
+
+No celular, a tabela vira uma lista de cartões com as mesmas informações.
+
+## As categorias
+
+A tela lê a ordem do dia e a deliberação e procura palavras-chave. Um documento pode ter mais de uma categoria.
+
+| Categoria | Quando aparece |
+|---|---|
+| **Vencimento antecipado** | O texto fala em vencimento antecipado. Inclui a "não decretação": o assunto está em pauta mesmo quando a decisão é não vencer. |
+| **Waiver / prazo adicional** | Perdão, dispensa ou mais prazo para cumprir uma obrigação. |
+| **Alongamento / cronograma** | Novo cronograma de pagamento, prorrogação do vencimento ou juros somados ao saldo. |
+| **Taxa / remuneração** | Mudança na taxa ou na remuneração do título. |
+| **Resgate antecipado** | Resgate, amortização extraordinária ou liquidação antes do prazo. |
+| **Recuperação judicial ou extrajudicial** | O devedor ou outra parte da operação está em recuperação. |
+| **Troca de prestador** | Troca do agente fiduciário, do custodiante, do servicer, da securitizadora ou de outro prestador. |
+| **Demonstrações financeiras** | Aprovação das contas do patrimônio separado. |
+| **Outros** | O texto foi lido, mas não bate com nenhuma categoria acima. |
+| **Não classificada** | A leitura do documento veio vazia. Abra o documento para saber o assunto. |
+
+<Warning>
+  A categoria vem de palavras-chave, não de uma leitura humana. Ela pode errar. Na dúvida, abra o documento.
+</Warning>
+
+## Ver o detalhe de um documento
+
+Clique no nome do documento. Um painel abre ao lado com:
+
+- **A data de publicação, a data da assembleia, a securitizadora, a operação e o devedor.**
+- **Abrir documento:** abre o arquivo no FNET.
+- **Títulos afetados:** a lista de títulos. Clique no código para abrir a ficha do título.
+- **Ordem do dia:** os itens em pauta.
+- **Deliberação:** o que foi decidido.
+
+Se a leitura não trouxe a ordem do dia nem a deliberação, o painel diz isso. Abra o documento para ler.
+
+### Quais títulos aparecem
+
+Os títulos são os da operação ligada ao documento:
+
+- **O documento cita uma série:** entram os títulos dessa série. Ao lado de cada um aparece **série citada**.
+- **O documento não cita série:** entram todos os títulos da operação. Ao lado de cada um aparece **operação toda**.
+
+É o mesmo vínculo da ficha do título. Um documento que aparece aqui para um título também aparece na ficha dele, e o contrário também vale.
+
+### Quando não há títulos
+
+Em vez da lista, pode aparecer um aviso:
+
+| Aviso | O que significa |
+|---|---|
+| **Sem vínculo com operação** | A tela não achou a operação do documento. |
+| **Nenhum título da operação com a série citada** | O documento cita uma série que a operação não tem na base. |
+| **Operação sem títulos na base** | A operação foi achada, mas não tem títulos cadastrados. |
+
+Nesses casos, o documento continua na lista. A coluna **Títulos** mostra o aviso no lugar do número.
