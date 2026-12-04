@@ -1,0 +1,149 @@
+---
+title: "Ver os títulos que mudaram a curva de amortização"
+sidebarTitle: "Curva alterada"
+description: "Como achar os CRI e CRA em que a CETIP mudou a taxa de uma amortização futura, e como comparar a curva de uma data com a de hoje na ficha do título."
+icon: "arrow-trend-down"
+---
+
+Quando a CETIP muda a taxa de uma amortização que ainda não venceu, a curva de pagamento do título mudou. Isso pode indicar uma carência ou uma renegociação, muitas vezes antes de qualquer atraso.
+
+A tela mostra essa mudança em três lugares:
+
+- no **Risco de crédito**, o bloco **Curva alterada** lista os títulos que mudaram a curva;
+- na ficha do título, a aba **Histórico** compara a curva de uma data com a de hoje;
+- na aba **Crédito** do título, a **Linha do tempo** marca o dia da mudança.
+
+<Info>
+  **Onde fica:** em **Assets → Risco de crédito → Geral**, no bloco **Curva alterada**. Na ficha, em **Assets → Títulos → Perfil**, abas **Histórico** e **Crédito**.
+</Info>
+
+<Note>
+  A análise cobre só CRI e CRA. Debênture não entra.
+</Note>
+
+## O que conta como curva alterada
+
+Um título entra no bloco quando a CETIP mudou a taxa de uma **amortização futura**. Quatro condições valem juntas:
+
+| Condição | Por quê |
+|---|---|
+| O evento é uma **amortização**. | Juros e outros eventos ficam de fora. |
+| A taxa mudou **de um valor para outro**. | A agenda preenchida pela primeira vez não é mudança. |
+| A amortização ainda **não tinha vencido** na data da mudança. | Mudança no passado não muda o que falta pagar. |
+| A mudança veio **mais de 5 dias antes** do pagamento. | Perto do pagamento, a CETIP retira e ajusta linhas por rotina. |
+
+Só o fluxo da **CETIP** conta. O PMT do agente fiduciário fica de fora do sinal: ele não traz taxa e é refeito todo mês. Ele aparece só no histórico da ficha.
+
+<Warning>
+  O sinal pega **qualquer** mudança de taxa, mesmo uma bem pequena. Veja a taxa antes e depois na tabela antes de concluir que houve renegociação.
+</Warning>
+
+## O bloco Curva alterada
+
+Em **Risco de crédito → Geral**, o bloco fica logo depois de **Em alerta**. Ele segue o filtro de CRI ou CRA do topo da tela.
+
+<Frame caption="O bloco Curva alterada em 90 dias: os três indicadores e a tabela de títulos">
+  <img src="/images/risco-credito/curva-alterada-bloco.png" alt="Bloco Curva alterada com os botões 30, 90 e 180 dias, os indicadores Títulos com curva alterada, Ainda em dia e Entraram em atraso depois, e a tabela de títulos" />
+</Frame>
+
+### Escolha o período
+
+Use **30 dias**, **90 dias** ou **180 dias** para ver as mudanças desse período. A tela abre em **90 dias**.
+
+### Os indicadores
+
+| Indicador | O que mostra |
+|---|---|
+| **Títulos com curva alterada** | Quantos títulos mudaram a curva no período. |
+| **Ainda em dia** | Desses, quantos estão sem parcela em aberto hoje. |
+| **Entraram em atraso depois** | Desses, quantos têm parcela não paga depois da data da mudança. |
+
+<Tip>
+  **Entraram em atraso depois** liga a mudança ao que veio em seguida. Um título que mudou a curva e depois atrasou pede um olhar mais de perto.
+</Tip>
+
+### A tabela
+
+| Coluna | O que mostra |
+|---|---|
+| **Título** | O código. Clique para abrir a aba **Histórico** do título. |
+| **Devedor** | O devedor principal. Para pessoa física, o nome fica oculto. |
+| **Última mudança** | O dia mais recente em que a CETIP mudou a curva. |
+| **Eventos alterados** | Quantas amortizações futuras mudaram. |
+| **Amortização afetada** | A data da amortização futura que mudou. |
+| **Taxa antes → depois** | A taxa da amortização antes e depois da mudança. Por exemplo: **10,00% → 2,50%**. |
+| **Faixa hoje** | A faixa de atraso de hoje. Veja [Faixas de atraso](/risco-credito/faixas-de-atraso). |
+| **Volume** | O valor da emissão, não o saldo de hoje. |
+
+Use a busca acima da tabela para achar um título ou devedor. Passe o mouse sobre a tabela e use o botão de Excel para baixar a planilha.
+
+Quando o período não tem nenhuma mudança, o bloco diz **Nenhuma curva alterada**. Isso não quer dizer que está tudo certo: o histórico da curva começa em 2026. Tente um período maior.
+
+## A curva de uma data, na aba Histórico
+
+Clique no código de um título no bloco, ou abra a ficha em **Assets → Títulos → Perfil**, aba **Histórico**.
+
+O painel **Curva naquela data × hoje** mostra os eventos como estavam na data escolhida, ao lado de como estão hoje. A linha que mudou fica destacada.
+
+<Steps>
+  <Step title="Veja a data que a tela escolheu">
+    O painel abre no dia antes da última mudança. Assim você vê a curva logo antes de ela mudar.
+  </Step>
+  <Step title="Troque a data, se precisar">
+    Use **Curva em** para escolher outro dia. A data mais antiga é o começo do histórico da fonte.
+  </Step>
+  <Step title="Troque a fonte, se houver agente">
+    Quando o título também tem dados do agente fiduciário, escolha **CETIP** ou **Agente fiduciário**. Com mais de um agente, escolha qual em **Agente fiduciário**.
+  </Step>
+  <Step title="Leia as linhas destacadas">
+    A frase acima da tabela diz quantos eventos estão diferentes entre a data escolhida e hoje.
+  </Step>
+</Steps>
+
+<Frame caption="A curva de 12/11/2026 ao lado de hoje: amortizações retiradas e uma taxa que caiu de 1,5538% para 0,0756%">
+  <img src="/images/risco-credito/curva-alterada-historico.png" alt="Painel Curva naquela data × hoje com as fontes CETIP e Agente fiduciário, o campo Curva em, a frase 68 de 254 eventos diferentes e linhas de amortização destacadas, várias com a marca retirado" />
+</Frame>
+
+### As colunas
+
+| Coluna | O que mostra |
+|---|---|
+| **Data do evento** | Quando o evento vence. |
+| **Evento** | O nome do evento, como amortização ou juros. |
+| **Taxa em** *data* | A taxa na data escolhida. Na fonte do agente, a coluna é **Valor do PMT**. |
+| **Taxa hoje** | A taxa de hoje. |
+| **Status em** *data* e **Status hoje** | A situação do evento nas duas datas. |
+
+Duas marcas aparecem nas linhas destacadas:
+
+- **incluído depois:** o evento não existia na data escolhida e foi incluído depois;
+- **retirado:** o evento existia na data escolhida e saiu da curva até hoje.
+
+### Mudanças na curva
+
+Abaixo do painel, a tabela **Mudanças na curva** lista cada mudança registrada. A mudança que conta para o sinal leva a marca **Curva alterada**. Use os filtros para ver:
+
+| Filtro | O que mostra |
+|---|---|
+| **Curva alterada** | Só as mudanças que contam para o sinal. |
+| **Toda a CETIP** | Todas as mudanças do fluxo da CETIP. |
+| **Todas** | As mudanças da CETIP e do agente fiduciário. |
+
+## A marca na linha do tempo
+
+Na aba **Crédito** do título, a **Linha do tempo** marca o dia da mudança com um ícone de linha em queda. O texto diz quantas amortizações futuras mudaram, por exemplo **Curva alterada · 3 amortizações futuras**.
+
+<Frame caption="A linha do tempo da aba Crédito: a mudança de 13/11/2026 entre as assembleias do título">
+  <img src="/images/risco-credito/curva-alterada-linha-do-tempo.png" alt="Linha do tempo com assembleias, uma parcela não liquidada na CETIP e, em 13/11/2026, o ícone de linha em queda com o texto Curva alterada · 63 amortizações futuras" />
+</Frame>
+
+Assim você vê a mudança da curva na mesma linha das assembleias e das parcelas não pagas.
+
+## Limites dos dados
+
+Abra **Limites dos dados**, no fim da tela **Risco de crédito**, para ver o que ela não cobre. Os principais:
+
+- **A data é a da extração.** A data da mudança é o dia em que a extração diária da CETIP viu a mudança. A mudança real aconteceu entre a extração anterior e esse dia.
+- **O histórico começa em 2026.** Na CETIP, em 19/02/2026. No agente fiduciário, em 19/01/2026. Antes disso não há como saber se a curva mudou.
+- **PMT retirado pelo agente.** O PMT que some do site do agente fiduciário continua aparecendo como vigente no histórico da ficha.
+- **Volume.** É o da emissão, não o saldo.
