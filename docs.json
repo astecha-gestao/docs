@@ -90,6 +90,12 @@
         ]
       },
       {
+        "group": "App de Assets",
+        "pages": [
+          "assets/assembleias"
+        ]
+      },
+      {
         "group": "App de Servicer Hub",
         "pages": [
           "servicer/visao-geral",
