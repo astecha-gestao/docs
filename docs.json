@@ -21,7 +21,8 @@
         "pages": [
           "salvar-portal-favoritos",
           "conectar-mcp-claude",
-          "acompanhar-watchlist"
+          "acompanhar-watchlist",
+          "rentroll/conferir-com-o-claude"
         ]
       },
       {

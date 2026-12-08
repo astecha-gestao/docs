@@ -1,0 +1,95 @@
+---
+title: "Conferir o RentRoll com o Claude"
+sidebarTitle: "Conferir o RentRoll com o Claude"
+description: "Como pedir ao Claude que confira as locações de um fundo do RentRoll Hub contra a sua planilha de aluguel e explique cada diferença, sem gravar nada."
+icon: "file-circle-check"
+---
+
+Você anexa a planilha de aluguel do fundo (rent roll, faturamento, memória de reajuste ou série faturado × recebido) e o Claude a confere contra o RentRoll Hub. Ele faz três coisas:
+
+- **confere** o cadastro, os parâmetros e a PMT mês a mês de cada locação;
+- **explica** cada diferença: qual parâmetro a produz e de quanto para quanto;
+- **entrega** um relatório no chat e em planilha (xlsx).
+
+Nada é gravado. A correção é decisão sua e se faz na tela do RentRoll Hub.
+
+<Info>
+  **Antes de começar:** o Claude precisa estar conectado à plataforma Astecha. Se ainda não estiver, siga [Conectar o MCP Astecha ao Claude](/conectar-mcp-claude).
+</Info>
+
+<Note>
+  A conferência é de **um fundo por vez**. Se a planilha cobre vários fundos, peça um de cada vez.
+</Note>
+
+## Passo a passo
+
+<Steps>
+  <Step title="Anexe a planilha e peça a conferência">
+    Numa conversa nova, anexe a planilha e escreva o pedido com o fundo e o período. Por exemplo:
+
+    > Confira o RentRoll do fundo `<fundo>` contra esta planilha, de janeiro a junho.
+
+    O pedido também tem um atalho pronto: **Conferência do RentRoll contra o gabarito**. Se não souber o que escrever, peça ao Claude: "quero usar a conferência do RentRoll contra o gabarito".
+
+    <Tip>Deixe de fora os meses projetados da planilha. A conferência compara o que já foi calculado.</Tip>
+  </Step>
+
+  <Step title="Confirme o nome do fundo">
+    O Claude procura o fundo como o RentRoll o escreve. Se o nome da planilha for diferente, ele mostra o nome do app e pergunta se é esse.
+  </Step>
+
+  <Step title="Confirme o mapeamento e as convenções">
+    O Claude lê a planilha e mostra como entendeu cada coluna (locatário, unidade, valor base, índice, mês de reajuste, PMT…). Ele mostra também 2 ou 3 linhas convertidas como exemplo.
+
+    Depois ele pergunta **quatro convenções**. Elas mudam o resultado, e ele não escolhe por você:
+
+    | Pergunta | Opções |
+    |---|---|
+    | O mês da PMT na planilha é o do… | **vencimento** (o mês em que o aluguel é pago) ou **competência** (o mês de uso, que vence no mês seguinte) |
+    | O valor da PMT é… | a locação **cheia** ou só a **parte do fundo** (imóvel dividido) |
+    | Os parâmetros são os do contrato… | **original** ou **vigentes** (com os aditivos) no fim do período |
+    | O mês de reajuste é… | o **aniversário** do contrato ou o mês em que o aluguel reajustado **vence** |
+
+    Responda e confirme o mapeamento. Na dúvida, diga como a planilha é montada e deixe o Claude sugerir.
+  </Step>
+
+  <Step title="Confira a amostra">
+    Antes da carteira inteira, o Claude confere 3 a 5 locações. Se todas divergem do mesmo jeito (um mês de atraso, ou sempre a mesma proporção), a convenção está errada, e não o cadastro. Ele ajusta, mostra de novo e só então segue.
+  </Step>
+
+  <Step title="Confirme os casamentos aproximados">
+    Quando o código da planilha não bate com o do app, o Claude casa a linha pelo locatário, pela unidade ou pelo valor e mostra a lista **a confirmar**: a linha, o contrato sugerido e os outros candidatos.
+
+    Confirme em lote. Por exemplo: "os sugeridos estão certos, menos a linha 37". Ele nunca confirma por conta própria.
+  </Step>
+
+  <Step title="Leia o relatório">
+    No chat, o Claude resume a conferência: quantas locações bateram, quantas divergem e as maiores diferenças. Para cada diferença, ele diz:
+
+    - **a causa:** o parâmetro que explica a diferença (valor base, índice, mês de reajuste, desconto, carência) ou o padrão que ela segue;
+    - **a correção sugerida:** de quanto para quanto e onde corrigir.
+
+    A planilha (xlsx) traz tudo, locação a locação e mês a mês. Peça-a se ele não a oferecer.
+  </Step>
+</Steps>
+
+## Como ler as diferenças
+
+| O que o relatório diz | O que fazer |
+|---|---|
+| **Explicada**, com a correção | Confira o contrato. Se a planilha estiver certa, corrija o cadastro na tela do RentRoll Hub. |
+| **Indício** (um padrão, sem a causa exata) | Abra a locação no app e procure o valor: desconto, carência ou aditivo que só um lado tem. |
+| **Ajustar o gabarito** | O app bate com o contrato. Quem corrige é a planilha. |
+| **Série desatualizada** | O cálculo do app está velho. Peça o recálculo da locação, sem mudar o cadastro. |
+| **Só na planilha** ou **só no app** | Locação que um lado tem e o outro não. Confira se ela é do fundo e do período. |
+
+<Warning>
+  Se o Claude disser que os **totais não fecham**, o problema está na conferência, e não no cadastro. Não corrija nada: avise o time Astecha pelo [suporte](/suporte).
+</Warning>
+
+## Limites
+
+- **Só leitura.** O Claude não grava nada no RentRoll Hub. Toda correção é feita por você, na tela.
+- **Aluguel variável e reembolsos ficam fora.** A PMT comparada é aluguel menos desconto e carência.
+- **Linhas de total, subtotal e "por cota"** da planilha não viram locação.
+- **Diagnóstico locação a locação.** Explicar cada diferença leva alguns segundos por locação. Numa carteira grande, o Claude explica as maiores primeiro e pergunta antes de seguir.
