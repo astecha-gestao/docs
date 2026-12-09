@@ -79,7 +79,8 @@
       {
         "group": "App de Conciliação",
         "pages": [
-          "conciliacao/come-cotas"
+          "conciliacao/come-cotas",
+          "conciliacao/passivo-integralizacao-em-ativos"
         ]
       },
       {
@@ -133,12 +134,6 @@
         "pages": [
           "boletagem/registrar-e-liquidar-operacao",
           "boletagem/comprar-lastro-de-deal"
-        ]
-      },
-      {
-        "group": "App de Conciliação",
-        "pages": [
-          "conciliacao/passivo-integralizacao-em-ativos"
         ]
       },
       {
