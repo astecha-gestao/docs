@@ -139,6 +139,7 @@
       {
         "group": "App de Compliance",
         "pages": [
+          "compliance/geral",
           "compliance/agenda",
           "compliance/dar-baixa"
         ]
