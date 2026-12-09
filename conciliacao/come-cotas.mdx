@@ -1,0 +1,87 @@
+---
+title: "Lançar o come-cotas na Conciliação"
+sidebarTitle: "Come-cotas"
+description: "Como a Conciliação acha as cotas que o administrador baixou para pagar o IR semestral dos fundos investidos e lança o caixa teórico que fecha a carteira."
+icon: "scissors"
+---
+
+No último dia útil de **maio** e de **novembro**, os fundos abertos em que a carteira investe recolhem o IR semestral (o **come-cotas**). O administrador não debita dinheiro: ele **reduz a quantidade de cotas**. Por isso o evento não aparece no extrato, e a carteira do dia fica com mais cotas do que o ADM Book.
+
+A conferência **Come-cotas** acha essas cotas, separa o IR de qualquer aplicação ou resgate do mesmo dia e lança o lançamento que fecha a carteira.
+
+<Info>
+  **Onde fica:** **Controller → Reconciliation → Conciliação**, no dia do come-cotas, dentro de **Validação**.
+</Info>
+
+## Quando a conferência aparece
+
+A conferência só olha o **último dia útil de maio e de novembro**, sem os feriados. Nos outros dias ela fica calada.
+
+Entram só cotas de **fundo aberto**: o fundo precisa ter linha no ADM Book, e a queda precisa ser pequena perto da posição. Cota negociada em bolsa (FII, ETF), CRI, ação e lote de direitos creditórios ficam fora.
+
+## O que a tabela mostra
+
+<Frame>
+  <img src="/images/conciliacao/come-cotas/come-cotas-pendente.png" alt="Conferência Come-cotas com um fundo pendente, o ATIVO de IR sugerido e o botão Lançar come-cotas" />
+</Frame>
+
+| Coluna | O que é |
+|---|---|
+| **Qtd véspera** | As cotas do fundo no fechamento do dia anterior. |
+| **Aplicação / resgate** | As cotas que o extrato do dia aplicou ou resgatou, ao preço do dia. Mostra **—** quando não houve movimento. |
+| **Qtd ADM** | As cotas que o administrador informa no ADM Book do dia. |
+| **Come-cotas** | As cotas baixadas pelo IR: o que falta para a véspera mais a aplicação, menos o resgate, chegar à quantidade do ADM. |
+| **Preço (R$)** | A cota do dia, do ADM Book. |
+| **Valor (R$)** | Come-cotas × preço: o IR pago com as cotas. |
+
+<Note>
+  Com aplicação ou resgate no mesmo dia, o come-cotas fica escondido dentro da operação. A conferência separa as duas coisas pelo valor do extrato e pelo preço do dia. Assim a operação mantém o preço do dia e o IR vai para a linha de IR.
+</Note>
+
+## Lançar o come-cotas
+
+<Steps>
+  <Step title="Abra a Validação do dia">
+    Na Conciliação, escolha o fundo e o último dia útil de maio ou de novembro. Abra **Validação** e procure **Come-cotas**, marcada como **Atenção**.
+  </Step>
+  <Step title="Confira os fundos">
+    Todos os fundos vêm marcados. Desmarque o que não for come-cotas.
+  </Step>
+  <Step title="Escolha o ATIVO de IR">
+    O seletor sugere a provisão de IR da carteira (por exemplo, **IR Sobre Aplicação**). Troque se o IR do fundo for lançado em outra linha.
+  </Step>
+  <Step title="Clique em Lançar come-cotas">
+    A plataforma grava no extrato do dia, pelo **CC Manual**, o **caixa teórico duplo** do come-cotas, e a conciliação reprocessa o dia:
+
+    | Linha | Valor | O que representa |
+    |---|---|---|
+    | Uma por fundo | **− valor** | O resgate das cotas do come-cotas. |
+    | Uma de IR, com o total | **+ valor** | O pagamento do IR com esse dinheiro. |
+
+    As duas linhas somam zero, então o caixa do dia não muda.
+  </Step>
+</Steps>
+
+Depois do reprocessamento, a conferência passa a **Come-cotas já lançado** e a carteira fecha com o ADM Book.
+
+<Frame>
+  <img src="/images/conciliacao/come-cotas/come-cotas-lancado.png" alt="Conferência Come-cotas com o aviso Come-cotas já lançado em 1 fundo" />
+</Frame>
+
+## Antes e depois
+
+Sem o lançamento, o PL, o MTM e a quantidade ficam diferentes do ADM Book exatamente no valor e nas cotas do come-cotas:
+
+<Frame>
+  <img src="/images/conciliacao/come-cotas/conferencias-antes.png" alt="Conferências do dia com PL, MTM e Quantidade reprovados pela diferença do come-cotas" />
+</Frame>
+
+Com o come-cotas lançado, as conferências do dia fecham:
+
+<Frame>
+  <img src="/images/conciliacao/come-cotas/conferencias-depois.png" alt="Conferências do dia com 8 de 8 OK depois do lançamento do come-cotas" />
+</Frame>
+
+<Tip>
+  As linhas do come-cotas ficam no extrato do dia com o histórico **Come-cotas**, no centro de custo manual do fundo. Para desfazer, use **Excluir chaves**, busque por **Come-cotas**, apague as linhas e reprocesse o dia.
+</Tip>
