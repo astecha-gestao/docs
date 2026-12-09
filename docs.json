@@ -142,15 +142,11 @@
         "pages": [
           "compliance/geral",
           "compliance/agenda",
-          "compliance/dar-baixa"
-        ]
-      },
-      {
-        "group": "App de Compliance",
-        "pages": [
+          "compliance/dar-baixa",
           "compliance/pessoas-colaboradores",
           "compliance/pessoas-politicas-aceites",
           "compliance/pessoas-treinamentos-certificacoes",
+          "compliance/pessoas-investimentos",
           "compliance/cotistas-cadastro-e-risco",
           "compliance/cotistas-triagem",
           "compliance/cotistas-alertas-pld"
