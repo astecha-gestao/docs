@@ -20,7 +20,19 @@
         "group": "Tutoriais",
         "pages": [
           "salvar-portal-favoritos",
-          "conectar-mcp-claude"
+          "conectar-mcp-claude",
+          "acompanhar-watchlist"
+        ]
+      },
+      {
+        "group": "Astecha AI",
+        "pages": [
+          "astecha-ai/visao-geral",
+          "astecha-ai/rotinas-por-email",
+          "astecha-ai/artefatos",
+          "astecha-ai/lixeira-e-exclusao",
+          "astecha-ai/exportar-em-excel",
+          "astecha-ai/limite-de-gasto"
         ]
       },
       {
@@ -28,11 +40,14 @@
         "pages": [
           "securitizacao/visao-geral",
           "securitizacao/cadastrar-operacao",
+          "securitizacao/cadastros-da-operacao",
           "securitizacao/ativos-cnab",
           "securitizacao/passivos-registry",
           "securitizacao/upload",
           "securitizacao/parametrizar-cnab",
           "securitizacao/investigacao",
+          "securitizacao/razao-garantia",
+          "securitizacao/investimentos",
           "securitizacao/baixar-cnab"
         ]
       },
@@ -48,18 +63,93 @@
         ]
       },
       {
+        "group": "App de Passivo",
+        "pages": [
+          "passivo/ofertas-cadastrar",
+          "passivo/ofertas-pricing",
+          "passivo/ofertas-cota-de-fundo",
+          "passivo/resgates-converter-pagar"
+        ]
+      },
+      {
+        "group": "Registry",
+        "pages": [
+          "registry/nomes-antigos-de-fundo"
+        ]
+      },
+      {
+        "group": "App de Conciliação",
+        "pages": [
+          "conciliacao/come-cotas",
+          "conciliacao/passivo-integralizacao-em-ativos"
+        ]
+      },
+      {
         "group": "App de Pricing",
         "pages": [
-          "pricing/aprovar-pmt-agente-fiduciario"
+          "pricing/aprovar-pmt-agente-fiduciario",
+          "pricing/check-pu-mtm"
+        ]
+      },
+      {
+        "group": "Risco de crédito",
+        "pages": [
+          "risco-credito/faixas-de-atraso",
+          "risco-credito/devedor-e-concentracao",
+          "risco-credito/curva-alterada"
+        ]
+      },
+      {
+        "group": "App de Assets",
+        "pages": [
+          "assets/assembleias"
+        ]
+      },
+      {
+        "group": "App de Servicer Hub",
+        "pages": [
+          "servicer/visao-geral",
+          "servicer/glossario",
+          "servicer/registry",
+          "servicer/fila",
+          "servicer/reprocessamento-e-agendamentos",
+          "servicer/extracao-upload",
+          "servicer/extracao-aztronic",
+          "servicer/extracao-proton",
+          "servicer/data-quality",
+          "servicer/deal-analysis-geral",
+          "servicer/deal-analysis-unidades",
+          "servicer/deal-analysis-contratos",
+          "servicer/portfolio"
+        ]
+      },
+      {
+        "group": "App Construction",
+        "pages": [
+          "construction/dossie",
+          "construction/enviar-e-revisar"
+        ]
+      },
+      {
+        "group": "App de Boletagem",
+        "pages": [
+          "boletagem/registrar-e-liquidar-operacao",
+          "boletagem/comprar-lastro-de-deal"
         ]
       },
       {
         "group": "App de Compliance",
         "pages": [
+          "compliance/geral",
+          "compliance/agenda",
+          "compliance/dar-baixa",
           "compliance/pessoas-colaboradores",
           "compliance/pessoas-politicas-aceites",
           "compliance/pessoas-treinamentos-certificacoes",
-          "compliance/pessoas-investimentos"
+          "compliance/pessoas-investimentos",
+          "compliance/cotistas-cadastro-e-risco",
+          "compliance/cotistas-triagem",
+          "compliance/cotistas-alertas-pld"
         ]
       },
       {
