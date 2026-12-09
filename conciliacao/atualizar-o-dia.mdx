@@ -17,10 +17,10 @@ Assim você escolhe o momento de executar, e uma tela aberta ao acaso não gasta
 
 <Steps>
   <Step title="Escolha o fundo e a data">
-    No topo da tela, escolha o **Veículo** e a **Data-base**. A seta ao lado da data pula para o dia útil anterior ou seguinte. Enquanto você não escolhe os dois, a tela pede que você escolha.
+    No topo da tela, escolha o **Veículo**. A tela já propõe uma **Data-base**, que você pode trocar; a seta ao lado da data pula para o dia útil anterior ou seguinte. Sem veículo, a tela mostra **Escolha o veículo e a data**.
   </Step>
   <Step title="Veja o estado vazio">
-    Com o fundo e o dia escolhidos, a tela mostra **Clique em Atualizar para conciliar este dia** e o botão **Atualizar o dia**. Nada foi executado ainda.
+    Com o fundo e o dia escolhidos, e sem resultado em tela para esse dia, a tela mostra **Clique em Atualizar para conciliar este dia** e o botão **Atualizar o dia**. Nada foi executado ainda.
 
     <Frame>
       <img className="block dark:hidden" src="/images/conciliacao/atualizar-o-dia/vazio.png" alt="Conciliação de um fundo com o aviso Clique em Atualizar para conciliar este dia e o botão Atualizar o dia" />
@@ -28,7 +28,7 @@ Assim você escolhe o momento de executar, e uma tela aberta ao acaso não gasta
     </Frame>
   </Step>
   <Step title="Clique em Atualizar o dia">
-    A plataforma concilia o dia: confere a carteira contra o ADM Book, o extrato e o passivo, e mostra as conferências e o resultado do dia. Enquanto executa, o botão **Atualizar** do cabeçalho mostra **Executando**.
+    A plataforma concilia o dia: confere a carteira contra o ADM Book, o extrato e o passivo, e mostra as conferências e o resultado do dia. Se houver ID KEY sem classificação, a tela mostra as pendências antes das conferências, como na imagem. Enquanto executa, o botão **Atualizar**, ao lado do nome do fundo, mostra **Executando**.
 
     <Frame>
       <img className="block dark:hidden" src="/images/conciliacao/atualizar-o-dia/resultado.png" alt="Conciliação depois do clique: avisos do dia, a barra Fonte com as linhas lidas e as pendências de ID KEY" />
@@ -38,18 +38,20 @@ Assim você escolhe o momento de executar, e uma tela aberta ao acaso não gasta
 </Steps>
 
 <Note>
-  O botão **Atualizar** do cabeçalho, ao lado do nome do fundo, faz o mesmo que **Atualizar o dia**. Use-o para executar de novo o dia que já está em tela, por exemplo depois de um dado novo chegar pelo Connects.
+  O botão **Atualizar**, ao lado do nome do fundo, faz o mesmo que **Atualizar o dia**. Use-o para executar de novo o dia que já está em tela, por exemplo depois de um dado novo chegar pelo Connects.
 </Note>
 
 ## Quando a tela executa de novo
 
 | O que você faz | O que acontece |
 |---|---|
-| Abrir a Conciliação, por link ou pelo menu | Mostra o estado vazio. Não executa. |
-| Trocar o fundo ou a data | Mostra o dia se ele já foi executado nesta sessão. Se não foi, mostra o estado vazio. Não executa. |
+| Abrir a Conciliação, por link ou pelo menu | Mostra o estado vazio, a menos que o dia já tenha sido executado nesta sessão. Nunca executa. |
+| Trocar o fundo | A tela escolhe uma data e mostra o estado vazio. Não executa. |
+| Trocar a data | Mostra o dia se ele já foi executado nesta sessão. Se não foi, mostra o estado vazio. Não executa. |
 | Trocar de aba (por exemplo, **Dia** e **Reprocessamento**) e voltar | Mostra o que já estava em tela. Não executa. |
 | Clicar em **Atualizar o dia**, em **Atualizar** ou em **Tentar de novo** | Executa o dia. |
-| Editar um lançamento do dia ou corrigir uma conferência | A tela atualiza o dia sozinha, porque o resultado em tela deixou de valer. |
+| Corrigir uma conferência ou aplicar uma classificação de ID KEY no próprio painel do dia | A tela executa o dia de novo sozinha, porque o resultado em tela deixou de valer. |
+| Fazer uma mudança em outra tela (por exemplo, no Registry) | A tela apaga o resultado em tela e volta ao estado vazio. Clique em **Atualizar o dia** para ver o efeito. |
 
 <Tip>
   Para conciliar vários dias de uma vez, use a aba **Reprocessamento**. Ela tem o seu próprio botão e não depende do **Atualizar o dia**.
@@ -64,4 +66,4 @@ Em dia útil sem ADM Book, a conciliação não tem contra o que comparar. A tel
   <img className="hidden dark:block" src="/images/conciliacao/atualizar-o-dia/sem-carteira-escuro.png" alt="Aviso Falta a carteira de D0: ainda não há ADM Book neste dia útil, então não há o que conciliar, com o link Ir para o Connects" />
 </Frame>
 
-Se a execução falhar, a tela mostra o aviso com o botão **Tentar de novo** e os **Detalhes para o suporte**.
+Se a execução falhar, a tela mostra **Não foi possível montar este dia**, com o botão **Tentar de novo** e os **Detalhes técnicos**. Use **Copiar detalhes** para enviar ao suporte.
