@@ -69,6 +69,12 @@
         ]
       },
       {
+        "group": "App de Conciliação",
+        "pages": [
+          "conciliacao/atualizar-o-dia"
+        ]
+      },
+      {
         "group": "Registry",
         "pages": [
           "registry/nomes-antigos-de-fundo"
