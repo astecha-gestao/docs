@@ -1,11 +1,11 @@
 ---
 title: "Exportar o Dashboard em PDF"
 sidebarTitle: "Exportar em PDF"
-description: "Como gerar o PDF de cada aba do Dashboard de Carteira Recomendada, o que sai em cada uma, por que a aba Por Fundo gera duas páginas e como o arquivo é nomeado."
+description: "Como gerar o PDF de cada aba do Dashboard de Carteira Recomendada, o que sai em cada uma, quantas folhas a aba Geral e a aba Por Fundo geram e como o arquivo é nomeado."
 icon: "file-pdf"
 ---
 
-O botão **PDF** gera um relatório da aba que você está olhando. Cada aba tem a sua própria folha: o PDF **não é uma foto da tela**. Ele é montado à parte, em tema claro, em formato A4 retrato.
+O botão **PDF** gera um relatório da aba que você está olhando. Cada aba tem o seu próprio relatório, com folhas montadas para o papel: o PDF **não é uma foto da tela**. Ele é montado à parte, em tema claro, em formato A4 retrato.
 
 <Info>
   **Onde fica:** no cabeçalho do Dashboard, no canto direito, depois do seletor de **Data-base**. Há um único botão. Ele exporta a aba ativa.
@@ -21,7 +21,7 @@ O botão **PDF** gera um relatório da aba que você está olhando. Cada aba tem
     A dica mostra a aba que sairá: `Exportar a aba Geral como PDF`. Nas outras abas, o nome é **Panorama**, **Setor** ou **Fundo**.
   </Step>
   <Step title="Clique em PDF">
-    O botão fica com o texto **Gerando…** e uma cortina cobre a tela com a mensagem **Gerando o PDF…**. A geração leva alguns segundos. Deixe a aba do navegador em primeiro plano até terminar.
+    O botão fica com o texto **Gerando…** e uma cortina cobre a tela com a mensagem **Gerando o PDF…**. A geração leva alguns segundos, um pouco mais quando a aba Geral tem várias folhas. Deixe a aba do navegador em primeiro plano até terminar.
   </Step>
   <Step title="Pegue o arquivo">
     Quando termina, o navegador baixa o arquivo. A cortina some e a tela volta como estava.
@@ -36,21 +36,21 @@ O botão **PDF** gera um relatório da aba que você está olhando. Cada aba tem
 
 Todas as folhas têm o mesmo cabeçalho e rodapé. No cabeçalho ficam o título, a data-base por extenso (por exemplo, `Junho de 2026`), o recorte e a logo da sua gestora, à direita. No rodapé ficam a marca da Astecha, a fonte dos dados, o aviso de que o documento é informativo e não é recomendação de investimento, e a data e a hora de geração.
 
-As listas longas são cortadas no PDF, porque o papel não rola. A folha mostra o topo de cada lista e escreve quantos ficaram de fora, por exemplo `+N não exibidos`.
+Nas abas **Panorama**, **Por Setor** e **Por Fundo**, as listas longas são cortadas no PDF, porque o papel não rola. A folha mostra o topo de cada lista e escreve quantos ficaram de fora, por exemplo `+N não exibidos`. A aba **Geral** funciona de outro jeito: ela lista tudo e abre quantas folhas forem preciso. Veja [Quantas folhas tem a aba Geral](#quantas-folhas-tem-a-aba-geral).
 
 <Tabs>
   <Tab title="Geral">
-    **1 página.** O título é `Carteira Recomendada`. O recorte é `Importância por posições` ou `Importância por peso`, conforme o filtro **Posições / Peso**.
+    **De 1 a 4 folhas, conforme o tamanho das listas.** O título é `Carteira Recomendada`. O recorte é `Importância por posições` ou `Importância por peso`, conforme o filtro **Posições / Peso**.
 
-    A folha tem os seis indicadores e os cinco capítulos da tela, na mesma ordem:
+    O relatório tem os seis indicadores, só na primeira folha, e os cinco capítulos da tela, na mesma ordem:
 
     1. **Posição da gestora** — Posição e Trajetória.
     2. **Quem nos recomenda** — Fundos próprios e Casas.
-    3. **Movimento do mês** — Entradas × saídas e Peso ganho e perdido.
-    4. **Origem da recomendação** — Origem e Casas sem fundo próprio.
+    3. **Movimento do mês** — Entradas × saídas e Peso ganho e perdido. As **Saídas** e as **Entradas** ficam empilhadas, na largura do quadro.
+    4. **Origem da recomendação** — Origem e, sempre numa faixa embaixo do mapa, Casas sem fundo próprio.
     5. **Solidez da presença** — Permanência, Concentração e Consenso.
 
-    A tabela aberta por **ver detalhe casa a casa** não sai no PDF.
+    A Geral lista tudo o que a tela lista: Peso, Origem, Consenso e Casas sem fundo próprio saem inteiros, sem `+N não exibidos`, salvo no caso extremo descrito em [Quantas folhas tem a aba Geral](#quantas-folhas-tem-a-aba-geral). A tabela aberta por **ver detalhe casa a casa** não sai no PDF.
   </Tab>
   <Tab title="Panorama">
     **1 página.** O título é `Panorama`, com a sobrelinha `Carteira Recomendada`. O recorte é `Agrupamento: Setor` ou `Agrupamento: Segmento`.
@@ -89,11 +89,55 @@ As listas longas são cortadas no PDF, porque o papel não rola. A folha mostra 
   Na aba **Por Fundo**, o bloco **Posição entre os pares** mostra no PDF só a vizinhança do fundo (4 posições para cima e 4 para baixo). Na tela, ele mostra o cohort inteiro.
 </Tip>
 
-## A aba Por Fundo gera duas páginas
+## Quantas folhas tem a aba Geral
 
-A folha do fundo é a única com duas páginas. A página 1 cobre quem recomenda o fundo, o peso em cada casa e a comparação com os pares. A página 2 traz os dados de mercado e as listas completas que a página 1 cortou.
+Na aba **Geral**, o número de folhas não é fixo: ele depende de quantas linhas têm as listas do mês. O PDF não estica nada para encher a folha, e também não corta lista para fazer caber. Cada capítulo ocupa a altura das suas linhas.
 
-As outras três abas cabem em uma página.
+<Steps>
+  <Step title="Cada capítulo tem uma altura mínima e uma máxima">
+    O capítulo cresce com o número de linhas, entre um mínimo compacto e um máximo. Passando do máximo, ele não fica maior: o espaço que sobra fica em branco. O capítulo **05 · Solidez da presença** tem uma altura mínima de 210 px, para os gráficos não ficarem espremidos.
+  </Step>
+  <Step title="A próxima folha só abre se o capítulo não couber">
+    O PDF põe o capítulo seguinte na folha atual se ele couber, mesmo na altura mínima. Se não couber, o capítulo abre uma folha nova. Os capítulos 01, 03, 04 e 05 nunca se partem no meio.
+  </Step>
+  <Step title="Só Quem nos recomenda continua na folha seguinte">
+    Quando as listas de **Fundos próprios** e de **Casas** não cabem na folha, o capítulo **02 · Quem nos recomenda** continua na folha seguinte, entre duas linhas. Ficam pelo menos 6 linhas antes da quebra e 3 depois. As duas listas andam juntas, e a que acabar primeiro deixa a coluna vazia na continuação.
+  </Step>
+  <Step title="A última folha termina onde o conteúdo acaba">
+    A última folha tem o rodapé no pé, e o que sobra entre o último capítulo e o rodapé fica em branco.
+  </Step>
+</Steps>
+
+### O que muda com o tamanho das listas
+
+A tabela mostra quantas folhas saem quando as listas do mês têm todas o mesmo número de linhas. A conta é a da própria régua do PDF, aplicada a listas de 3, 10, 30 e 50 linhas. No exemplo, o mapa de Origem tem no máximo 15 fundos e a faixa **Casas sem fundo próprio** tem no máximo 10 casas.
+
+| Linhas em cada lista | Folhas | Folha 1 | Folha 2 | Folha 3 | Folha 4 |
+|---|---|---|---|---|---|
+| 3 | 1 | Tudo: indicadores e capítulos 01 a 05 | — | — | — |
+| 10 | 2 | Indicadores e capítulos 01, 02 e 03 | Capítulos 04 e 05 | — | — |
+| 30 | 3 | Indicadores e capítulos 01 e 02 | Capítulo 03 | Capítulos 04 e 05 | — |
+| 50 | 4 | Indicadores e capítulos 01 e 02 | Capítulo 03 | Capítulo 04 | Capítulo 05 |
+
+<Note>
+  Com 50 linhas em cada lista, o capítulo **03 · Movimento do mês** passa de uma folha inteira. É o único caso em que a Geral corta: as **Saídas** e as **Entradas** saem cortadas em 29 linhas cada uma, e o capítulo escreve `+N não exibidos`. Quando uma lista inteira não cabe nem sozinha numa folha, o PDF corta essa lista e escreve quantas linhas ficaram de fora. É raro: precisa de um mês com listas muito maiores que uma folha.
+</Note>
+
+Um mês real, só para ver a régua funcionando: com 15 fundos próprios, 16 casas, 4 saídas, 1 entrada e 13 fundos no Peso ganho e perdido, o PDF da Geral sai com 2 folhas. A primeira reúne indicadores e capítulos 01 a 04, e o capítulo 05 abre a segunda, que termina onde o Consenso acaba.
+
+<Frame caption="Folha 1: indicadores e capítulos 01 a 04. As listas saem inteiras e a faixa Casas sem fundo próprio fica sob o mapa de Origem.">
+  <img src="/images/carteira-recomendada/exportar-pdf/folha-1.png" alt="Primeira folha do PDF da aba Geral, com os seis indicadores, a posição da gestora, quem nos recomenda, o movimento do mês e a origem da recomendação com a faixa Casas sem fundo próprio" />
+</Frame>
+
+<Frame caption="Folha 2: o capítulo 05, Solidez da presença, abre a folha seguinte e termina onde o Consenso acaba. O resto da folha fica em branco, com o rodapé no pé.">
+  <img src="/images/carteira-recomendada/exportar-pdf/folha-2.png" alt="Segunda folha do PDF da aba Geral, com Permanência, Concentração e Consenso no alto e o restante da folha em branco até o rodapé" />
+</Frame>
+
+## As abas Por Fundo e Por Setor
+
+A folha do **Por Fundo** é a única das outras abas com duas páginas. A página 1 cobre quem recomenda o fundo, o peso em cada casa e a comparação com os pares. A página 2 traz os dados de mercado e as listas completas que a página 1 cortou.
+
+As abas **Panorama** e **Por Setor** cabem em uma página.
 
 ## O nome do arquivo
 
