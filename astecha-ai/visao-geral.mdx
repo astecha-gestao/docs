@@ -1,7 +1,7 @@
 ---
 title: "Astecha AI — Visão geral"
 sidebarTitle: "Visão geral"
-description: "O que o Astecha AI faz no portal, onde ficam conversas, projetos, memórias, artefatos, rotinas e a Lixeira, e o que é só seu e o que se compartilha."
+description: "O que o Astecha AI faz no portal, o que você pede ao Techo pela conversa, onde ficam conversas, projetos, memórias, artefatos, rotinas e a Lixeira, e o que se compartilha."
 icon: "sparkles"
 ---
 
@@ -24,11 +24,69 @@ O **Astecha AI** é o assistente do portal: você pergunta em linguagem comum e 
 | **Skills** | Atalhos prontos para o assistente. Digite `/` no campo de pergunta para escolher uma. |
 | **Lixeira** | O que você excluiu e ainda não foi apagado de vez. |
 
+## Peça pela conversa
+
+O **Techo**, o assistente do Astecha AI, também organiza o que você cria. Escreva o pedido na conversa do **Astecha AI**, sem precisar abrir o painel ou o artefato.
+
+| Para | Escreva, por exemplo | Como acontece |
+|---|---|---|
+| **Gerar e salvar** um gráfico | "Gere um gráfico da carteira por setor e salve com o título Carteira por setor." | Direto, quando a resposta termina |
+| **Salvar** um gráfico já feito | "Salve esse gráfico como Carteira de outubro." | Direto |
+| **Fixar** ou **desafixar** numa tela | "Fixe o gráfico Carteira de outubro na tela de Conciliação." | Direto |
+| **Compartilhar** um gráfico ou painel, ou retirar o acesso | "Compartilhe o painel Comitê com o usuário FULANO." | **Pede o seu clique** |
+| **Criar** um painel | "Gere um painel com esse gráfico, chamado Comitê, e salve." | Direto |
+| **Duplicar** um painel | "Duplique o painel Comitê." | Direto |
+| **Renomear** um painel ou gráfico | "Renomeie o painel Comitê para Comitê de novembro." | Direto se só você vê; **pede o seu clique** se outras pessoas veem |
+| **Exportar** um painel em PowerPoint | "Exporte o painel Comitê em PPT." | Direto; a resposta traz o arquivo |
+| **Esquecer** uma memória | "Liste as minhas memórias e esqueça a do relatório mensal." | **Pede o seu clique** |
+| **Criar** um projeto | "Crie o projeto Comitê de crédito." | Direto |
+| **Guardar** a conversa num projeto, ou tirar | "Guarde esta conversa no projeto Comitê de crédito." / "Tire esta conversa do projeto." | Direto |
+| **Ler** a caixa de entrada e marcar como lido | "Leia a minha caixa de entrada e marque os avisos como lidos." | Direto |
+
+### Quando o Techo pede o seu clique
+
+O que alcança outras pessoas, ou apaga uma memória, só acontece depois que você confirma. O Techo mostra um cartão que diz o que vai mudar, por exemplo quem passa a ver o painel.
+
+<Steps>
+  <Step title="Espere a resposta terminar">
+    Os botões do cartão só ficam disponíveis no fim da resposta.
+  </Step>
+  <Step title="Leia o cartão e decida">
+    Clique no botão da ação, como **Compartilhar**, **Renomear** ou **Esquecer**. Para desistir, clique em **Agora não**.
+  </Step>
+</Steps>
+
+Nada muda antes do clique. O cartão vale por **24 horas**; depois disso, peça de novo.
+
+O que vai direto aparece na resposta como uma linha que diz o que foi feito, por exemplo "Artefato salvo: Carteira de outubro.".
+
+### Bom saber
+
+- **Painel compartilhado pela conversa é só para ver.** Para deixar a pessoa editar, mude o papel dela na tela do painel.
+- **A cópia de um painel que você recebeu** sai sem os blocos de consulta SQL do dono.
+- **Guardar a conversa no projeto** leva junto os gráficos dela, mas não os salva em **Artefatos**. Se o projeto tiver documentos, a busca da conversa passa a ficar neles.
+- **Excluir** artefato ou painel continua só na tela.
+
+<AccordionGroup>
+  <Accordion title="O Techo disse que não pode fazer isso aqui. Por quê?">
+    Essas ações funcionam na conversa do Astecha AI **sem painel aberto**. Na barra de um painel, e com o **Modo plano** ou o **Modo pesquisa** ligado, elas não estão disponíveis.
+  </Accordion>
+  <Accordion title="Pedi para gerar e fixar um gráfico, e ele não foi fixado.">
+    Um gráfico novo só pode ser fixado ou compartilhado depois que a resposta termina. Peça na mensagem seguinte.
+  </Accordion>
+  <Accordion title="Pedi para gerar e salvar, e cliquei em Parar. O gráfico foi salvo?">
+    Se o gráfico já tinha sido desenhado, sim. Reabra a conversa para ver o cartão. Se não quiser o gráfico, exclua-o em **Astecha AI › Artefatos**.
+  </Accordion>
+  <Accordion title="O painel está em edição por outra pessoa. Consigo renomear?">
+    Não enquanto ela edita. O Techo avisa quem está com o painel; peça de novo quando a pessoa terminar.
+  </Accordion>
+</AccordionGroup>
+
 ## O que é só seu e o que se compartilha
 
 Conversas, projetos, memórias e a Lixeira são **só seus**: ninguém da conta os vê, e a sua Lixeira não mostra itens de outra pessoa.
 
-Só o **artefato** se compartilha, e com regra: apenas os de fonte *tool*, e o que a outra pessoa abre é lido com o acesso **dela**. Uma rotina entrega o resultado só a você; os colegas que você incluir recebem apenas um aviso por e-mail. Veja os detalhes em [Artefatos](/astecha-ai/artefatos) e [Rotinas por e-mail](/astecha-ai/rotinas-por-email).
+O **painel** e o **artefato** se compartilham, e só o dono faz isso. O artefato tem uma regra: apenas os de fonte *tool*, e o que a outra pessoa abre é lido com o acesso **dela**. Uma rotina entrega o resultado só a você; os colegas que você incluir recebem apenas um aviso por e-mail. Veja os detalhes em [Artefatos](/astecha-ai/artefatos) e [Rotinas por e-mail](/astecha-ai/rotinas-por-email).
 
 ## Apagar não é arquivar
 
