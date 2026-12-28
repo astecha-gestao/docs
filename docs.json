@@ -47,6 +47,7 @@
           "securitizacao/parametrizar-cnab",
           "securitizacao/investigacao",
           "securitizacao/razao-garantia",
+          "securitizacao/validacao-de-lastro",
           "securitizacao/investimentos",
           "securitizacao/baixar-cnab"
         ]
