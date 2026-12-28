@@ -1,0 +1,163 @@
+---
+title: "Criar e cuidar das rotinas"
+sidebarTitle: "Rotinas"
+description: "Como pausar, religar, mudar, rodar e apagar uma rotina do Astecha AI pela conversa, e como definir esforço, memória, fim e evento no editor."
+icon: "clock-rotate-left"
+---
+
+Uma **rotina** é um pedido que o Techo, o assistente do Astecha AI, executa sozinho na agenda que você define. O resultado chega na sua **caixa de entrada**. Você cuida das rotinas pela conversa ou pela tela.
+
+<Info>
+  **Onde fica:** no portal, **Astecha AI › Tarefas**, aba **Rotinas**. Só você vê e muda as suas rotinas.
+</Info>
+
+## Cuidar das rotinas pela conversa
+
+Abra uma conversa do Astecha AI e peça com as suas palavras, usando o nome da rotina:
+
+| O que você quer | Exemplo de pedido | O que acontece |
+|---|---|---|
+| Pausar até uma data | "Pause a rotina Resumo diário até segunda" | Vale na hora |
+| Pausar sem data | "Pause a rotina Resumo diário" | Vale na hora |
+| Religar | "Religue a rotina Resumo diário" | Pede confirmação |
+| Mudar | "Mude a rotina Resumo diário para todo dia útil às 8h" | Pede confirmação |
+| Rodar agora | "Rode agora a rotina Resumo diário" | Pede confirmação |
+| Apagar | "Apague a rotina Resumo diário" | Pede confirmação |
+
+Maiúsculas e acentos no nome não fazem diferença. Se duas rotinas tiverem o mesmo nome, o Techo pergunta qual delas é.
+
+<Note>
+  Estes pedidos funcionam na conversa principal do Astecha AI. Eles não funcionam na barra do assistente dentro de um painel, no **Modo plano** nem no **Modo pesquisa**.
+</Note>
+
+### Pausar
+
+- **Com data:** a rotina volta sozinha, na primeira execução da agenda a partir do dia pedido. A data vai de amanhã até 90 dias à frente. Um dia da semana vale para o próximo: pedir "até segunda" numa segunda-feira pausa até a segunda seguinte.
+- **Sem data:** a rotina fica desligada até você religar.
+
+A pausa com data segura as execuções da agenda e as que começam por evento. Você ainda pode rodar a rotina quando quiser.
+
+### Confirmar no cartão
+
+Religar, mudar, rodar agora e apagar mostram um **cartão** na conversa. Nada acontece até você clicar no botão do cartão, **mesmo com a conversa no modo automático**.
+
+| Botão | O que o cartão mostra antes |
+|---|---|
+| **Religar** | Por que a rotina parou, quantas execuções estão previstas em 30 dias e o custo estimado |
+| **Mudar** | Como está e como fica, com as execuções previstas em 30 dias e o custo estimado |
+| **Rodar agora** | Quem recebe e-mail e quanto resta do limite mensal de gasto |
+| **Apagar** | O que se perde |
+
+O cartão vale por 24 horas. Depois disso, peça de novo.
+
+<Warning>
+  **Apagar uma rotina não tem volta.** As execuções passadas continuam na caixa de entrada.
+</Warning>
+
+### O que só se muda na tela
+
+Pela conversa você muda nome, instrução, agenda, veículo, data-base, e-mail, esforço, memória, mesma conversa e fim. O **modelo**, a **aprovação das escritas** e o **Rodar também quando…** só mudam no editor.
+
+## Ajustar a rotina no editor
+
+Na aba **Rotinas**, clique em **Nova rotina**. Para mudar uma que já existe, abra a rotina e clique em **Editar**.
+
+### Esforço
+
+O **Esforço** define quanto tempo o Techo pode trabalhar em cada execução. Rotina nova começa no **Baixo**.
+
+| Nível | Tempo de trabalho |
+|---|---|
+| **Baixo** | Até 2 min 30 s |
+| **Médio** | Até 5 min |
+| **Alto** | Até 7 min 30 s |
+| **Máximo** | Até 10 min |
+
+Suba o nível se a rotina parar antes de terminar.
+
+### Memória e conversa
+
+- **Lembrar da execução anterior:** ao terminar, o Techo deixa notas curtas para a próxima execução. Serve para comparar com a vez passada. Vem **ligada** em rotina nova; as que você já tinha não mudam.
+- **Continuar na mesma conversa:** as execuções seguem numa conversa só, em vez de abrir uma por vez. Vem desligada.
+
+<Note>
+  Mudar a instrução da rotina apaga as notas guardadas. Desligar a memória não apaga.
+</Note>
+
+### Até quando?
+
+Escolha quando a rotina se encerra sozinha:
+
+| Opção | Quando encerra |
+|---|---|
+| **Sem fim** | Só para se você pausar ou apagar, ou se ela falhar 3 vezes seguidas |
+| **Data** | Depois do último dia escolhido |
+| **Execuções** | Depois do número escolhido, de 1 a 366 |
+| **Condição** | Quando acontecer o que você escreveu em **Encerrar quando** |
+
+Só as execuções da **agenda** contam. As que você pede na hora e as que começam por evento ficam de fora.
+
+Se você baixar o limite para um número que a rotina já atingiu, ela se encerra ao salvar. O editor avisa antes.
+
+## Rodar também quando algo acontece
+
+Além da agenda, a rotina pode rodar quando um evento acontece no portal. No editor, em **Quando**, escolha uma opção em **Rodar também quando…**:
+
+- **a agenda de curvas terminar**
+- **um book for gravado (qualquer fundo)**
+- **uma extração do Servicer terminar**
+
+O padrão é **Só pela agenda**. Cada rotina aceita um evento, e você precisa ter acesso à página de onde ele vem.
+
+Como funciona a execução por evento:
+
+- Roda **no máximo uma vez por hora**. Outros eventos dentro da mesma hora são ignorados.
+- **Sempre pede a sua aprovação** para gravar qualquer coisa, mesmo numa rotina com aprovação automática.
+- Não muda a próxima execução da agenda.
+- Não conta no limite de **Execuções**.
+- Não acontece se a rotina estiver pausada ou encerrada.
+
+## O que a lista e a caixa de entrada mostram
+
+| Na lista | O que quer dizer |
+|---|---|
+| **Pausada até 30/11** | Volta sozinha a partir dessa data |
+| **Pausada** | Fica parada até você religar |
+| **Até 30/11** ou **Até uma condição** | Tem um fim definido e ainda está valendo |
+| **4 de 10 execuções** | Já fez 4 das 10 execuções da agenda |
+| **Lembra da execução de 28/11** | Tem notas dessa execução para a próxima |
+| **Também roda quando…** | Roda por evento, além da agenda |
+| **Encerrada** | Chegou ao fim; o motivo aparece ao lado, como em **Encerrada (10 execuções)** |
+
+Quando a rotina chega ao fim, a **caixa de entrada** recebe o aviso **Rotina encerrada**, com o motivo.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Como religo antes da data uma rotina pausada?">
+    Peça ao Techo para religar e confirme no cartão. Na lista, a chave da rotina continua ligada durante a pausa com data: desligue e ligue de novo.
+  </Accordion>
+  <Accordion title="Posso religar uma rotina encerrada?">
+    Se ela se encerrou por número de execuções, sim: a contagem recomeça do zero. Se a data final já passou, crie outra rotina.
+  </Accordion>
+  <Accordion title="Como rodo uma rotina pela tela?">
+    Abra a rotina na lista e clique em **Executar agora**. O resultado chega na caixa de entrada.
+  </Accordion>
+  <Accordion title="Rodar agora envia o e-mail da rotina?">
+    Sim, se a rotina tiver e-mail ligado. O cartão da conversa mostra quem vai receber.
+  </Accordion>
+  <Accordion title="O cartão diz que algo mudou. E agora?">
+    O modo de aprovação ou quem recebe o e-mail mudou depois que o cartão apareceu. Peça de novo na conversa para ver um cartão atualizado.
+  </Accordion>
+</AccordionGroup>
+
+## Veja também
+
+<CardGroup cols={2}>
+  <Card title="Rotinas por e-mail" icon="envelope" href="/astecha-ai/rotinas-por-email">
+    Receber o resultado de uma rotina por e-mail, e sair da lista.
+  </Card>
+  <Card title="Limite de gasto" icon="gauge" href="/astecha-ai/limite-de-gasto">
+    O teto mensal de créditos por pessoa e por conta.
+  </Card>
+</CardGroup>
