@@ -1,0 +1,108 @@
+---
+title: "Perguntar ao Techo sobre um número da tela"
+sidebarTitle: "Perguntar ao Techo"
+description: "Aponte uma célula, uma linha ou um ponto de gráfico com o botão direito ou pelo teclado e pergunte sobre ele ao Techo."
+icon: "hand-pointer"
+---
+
+O **Techo** é o painel do **Astecha AI** que abre ao lado da tela. Numa tabela ou num gráfico, você aponta um número e pergunta sobre ele, sem copiar nada. Não há botão na tela: use o botão direito do mouse ou o teclado.
+
+<Info>
+  **Onde funciona:** nas [telas listadas no fim desta página](#onde-o-gesto-está-disponível), para quem tem o chat do Astecha AI liberado.
+</Info>
+
+## Numa tabela
+
+Clique com o botão direito numa célula e escolha:
+
+- **Perguntar ao Techo sobre a célula**
+- **Perguntar ao Techo sobre a linha**
+- **Copiar valor**, que copia o valor da célula sem a formatação da tela
+
+**Pelo teclado:**
+
+1. Pressione **Tab** até entrar na tabela.
+2. Ande entre as células com as setas. **Home** e **End** vão para a primeira e a última célula da linha.
+3. Pressione a tecla **Menu** ou **Shift+F10** para abrir o menu na célula em foco.
+
+## Num gráfico
+
+Clique com o botão direito num ponto, numa barra ou numa fatia e escolha **Perguntar ao Techo** ou **Copiar valor**.
+
+**Pelo teclado:**
+
+1. Pressione **Tab** até o gráfico.
+2. Use as setas: **←** e **→** andam pelos pontos, **↑** e **↓** trocam de série. O ponto em foco aparece destacado.
+3. Pressione **Enter**, **Menu** ou **Shift+F10** para abrir o menu. **Esc** solta o ponto.
+
+Um clique comum num ponto também o marca: o chip dele aparece no campo do Techo, sem abrir o painel.
+
+## O que acontece depois
+
+O painel do Techo abre com o cursor no campo de pergunta.
+
+**Perguntas prontas.** Acima do campo aparecem três sugestões sobre o que você apontou. Clique numa para levá-la ao campo, ajuste se quiser e envie. O **×** das sugestões só as fecha.
+
+**Chip no campo.** Ele mostra o que vai junto com a pergunta:
+
+| Você apontou | O chip mostra | O que vai junto |
+|---|---|---|
+| Uma célula | **1 linha selecionada** · tabela · linha · coluna | As colunas que identificam a linha e a coluna apontada |
+| Uma linha | **1 linha selecionada** · tabela · linha | Todas as colunas da linha |
+| Um ponto de gráfico | **Ponto:** categoria · série | A categoria, a série e o valor |
+
+Os valores vão como a tela os mostra, e só saem quando você envia a pergunta.
+
+- O **×** do chip tira o item do pedido. Se você apontar o mesmo item de novo, o chip volta.
+- Vale uma seleção por vez. Apontar outra coisa troca o chip, e mudar de tela o remove.
+- Em tabela com caixas de seleção, marcar linhas também cria o chip, por exemplo **3 linhas selecionadas**.
+
+Nos indicadores e nos blocos de painel, o mesmo gesto abre as perguntas prontas e não põe o chip.
+
+## Quando abre o menu do navegador
+
+O botão direito continua abrindo o menu do navegador:
+
+- com **Shift** pressionado;
+- sobre um link ou um campo de texto dentro da célula;
+- no cabeçalho da tabela;
+- fora dos pontos do gráfico, como na legenda e nos eixos.
+
+## Onde o gesto está disponível
+
+<Tabs>
+  <Tab title="Conciliação">
+    Em **Controller → Reconciliation**:
+
+    | Tela | O que aceita o gesto |
+    |---|---|
+    | **Geral → Linha do tempo** | O gráfico de **Pagamentos** |
+    | **Conciliação → Dia**, em **Validação** | O gráfico **Retorno Diário — Comportamento (60d)** |
+    | **Conciliação**, aba **Evolução × administrador** | O gráfico **Diferença por dia** e a tabela **Linhas fora do limite** |
+    | **Editor → Book**, no ícone de olho da linha | O gráfico **Presença no tempo** |
+    | **Data Quality** | A tabela de cada checagem |
+  </Tab>
+  <Tab title="Income">
+    Em **Controller → Income**:
+
+    | Tela | O que aceita o gesto |
+    |---|---|
+    | **Resultado**, gráficos | **Demonstração de resultado**, **Waterfall de Resultado**, **Composição** e **Maiores geradores** |
+    | **Resultado**, tabelas | As abas **Geral**, **Por REF**, **Mensal × REF**, **Diário Renda Fixa**, **Detalhe** e **Ajustes manuais** |
+    | **Processor** | As tabelas de resultado e as dos avisos da rodada |
+    | **Data Quality** | A tabela de cada problema aberto |
+
+    Em **Controller → Pricing → Income**, a tabela e os gráficos também aceitam o gesto.
+  </Tab>
+</Tabs>
+
+## Veja também
+
+<CardGroup cols={2}>
+  <Card title="Visão geral do Astecha AI" icon="sparkles" href="/astecha-ai/visao-geral">
+    Onde ficam conversas, projetos, memórias e artefatos.
+  </Card>
+  <Card title="Exportar em Excel" icon="file-excel" href="/astecha-ai/exportar-em-excel">
+    Levar uma resposta para uma planilha .xlsx.
+  </Card>
+</CardGroup>
