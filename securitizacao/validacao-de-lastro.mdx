@@ -1,0 +1,170 @@
+---
+title: "Validação de Lastro"
+sidebarTitle: "Validação de Lastro"
+description: "Como ler a tela Validação de Lastro: o que é validado, divergente e pendente, quando a validação roda sozinha e como ler as notas com o botão Ler DANFE."
+icon: "file-circle-check"
+---
+
+A **Validação de Lastro** responde a uma pergunta: **cada título cedido existe, está certo e entrou na carteira?** Para isso, ela compara o termo de cessão com a nota fiscal, com a SEFAZ e com o CNAB. Aqui você aprende a ler o resultado e a mandar o app ler as notas.
+
+<Info>
+  **Onde fica:** **Credit → Securitização → Lastro → Validação de Lastro**. No cabeçalho, escolha o **Projeto**.
+</Info>
+
+<Note>
+  Esta página trata de conferir o lastro já cedido. Para comprar títulos de um deal, veja [Comprar lastro de um deal](/boletagem/comprar-lastro-de-deal).
+</Note>
+
+## 1. O que a tela confere
+
+Cada título do termo passa por três cruzamentos:
+
+| Cruzamento | O que confere |
+|---|---|
+| **Termo × NF-e** | O valor, o vencimento e a duplicata do título batem com a nota. |
+| **NF-e × SEFAZ** | A nota estava autorizada, sem cancelamento nem recusa do destinatário, e os dados são os mesmos da SEFAZ. A consulta precisa estar dentro do prazo do projeto. |
+| **Termo × CNAB** | O título aparece no CNAB processado da cessão, com os mesmos dados. |
+
+### Validado, divergente e pendente
+
+| Resultado | O que significa | O que fazer |
+|---|---|---|
+| **Validado** | Os três cruzamentos estão certos. | Nada. |
+| **Divergente** | Os dados existem, mas não batem. Também é divergente o título que falta no CNAB já carregado e o título cuja nota nunca foi carregada (**NF-e não carregada**). | Abra o título e veja qual campo ou documento está diferente. |
+| **Pendente** | Falta um dado para comparar: a nota ainda não foi lida, não há consulta à SEFAZ ou o CNAB da data não foi carregado. | Complete o que falta. A próxima validação usa o dado novo. |
+
+O resultado do título é o **pior** dos três cruzamentos. Um divergente vence um pendente, e um pendente vence um validado.
+
+<Note>
+  **Pendente não é erro.** Quer dizer que o app ainda não tem como afirmar nem que está certo, nem que está errado.
+</Note>
+
+<Note>
+  Instrumento sem nota fiscal, como nota comercial e CCB, não passa pelos cruzamentos da NF-e e da SEFAZ. O resultado dele vem só do CNAB.
+</Note>
+
+## 2. Ler o resultado
+
+<Steps>
+  <Step title="Comece pelo Resultado da rodada">
+    O bloco mostra o **Lastro validado**, o **Divergente** e o **Pendente**. **Sem termo** são linhas do CNAB que não correspondem a nenhum título dos termos. Elas ficam fora da conta dos títulos.
+  </Step>
+  <Step title="Veja o motivo em Por que não validou">
+    O painel lista os motivos, do maior valor para o menor. Clique em um motivo para ver só os termos dele. Um título pode ter mais de um motivo.
+  </Step>
+  <Step title="Filtre os termos">
+    Na aba **Termos**, use **Com divergência**, **Com pendência**, **Validados** ou **Sem termo**. As abas **Por cedente** e **Por data** mostram o mesmo resultado agrupado.
+  </Step>
+  <Step title="Abra um termo">
+    Clique na linha do termo. O painel mostra a lista de títulos, os campos de cada fonte lado a lado (termo, nota, SEFAZ e CNAB) e o documento.
+  </Step>
+</Steps>
+
+Para levar o resultado para uma planilha, clique em **Exportar Excel**, no cabeçalho.
+
+## 3. Quando a validação roda sozinha
+
+Você não precisa pedir a validação no dia a dia. Ela roda sozinha quando:
+
+- um **CNAB** do projeto é processado;
+- a **configuração** da tela é salva;
+- a **leitura das notas** termina;
+- chega a **validação diária**, às 9h15 (horário de Brasília).
+
+O selo no cabeçalho diz em que pé está: **Validando agora…** ou **Atualizado às** e a hora. Se nada mudou desde a última vez, o app não cria uma rodada nova. Ele só registra que verificou.
+
+A aba **Rodadas** guarda o histórico. A origem de cada rodada aparece ao lado, como **Automática · notas lidas**.
+
+<Warning>
+  O projeto precisa ter a **ID KEY** configurada. É ela que liga o título à linha do CNAB. Sem isso, a tela avisa **Falta configurar a ID KEY** e nenhuma validação roda. Ao salvar a configuração, a primeira roda sozinha.
+</Warning>
+
+### Validar agora
+
+Não quer esperar? Clique no ícone **Revalidar**, no cabeçalho, e confirme. A rodada confere todos os termos e leva até 7 minutos. Se nada mudou, a tela avisa e oferece **Revalidar mesmo assim**.
+
+## 4. Ler as notas (Ler DANFE)
+
+Ter o arquivo da nota no app não basta. O app precisa **abrir o arquivo e ler os campos** para comparar a nota com o título. Até lá, o título fica pendente com o motivo **Nota ainda não lida do arquivo**.
+
+<Info>
+  **Quem pode:** só a **equipe interna** manda ler, e só pela tela. Quem tem acesso ao projeto vê as contagens, mas não vê o botão.
+</Info>
+
+<Steps>
+  <Step title="Abra a aba Documentos">
+    No topo da aba fica a faixa **Notas lidas**, com quantas notas já foram lidas por completo e quantas faltam (**a ler**). A faixa só aparece quando o projeto tem arquivos de nota.
+  </Step>
+  <Step title="Clique em Ler DANFE">
+    O botão lê os **PDF** e também os **XML**. Ele só aparece quando há nota a ler e nenhuma leitura em curso.
+  </Step>
+  <Step title="Confira a prévia">
+    A tela mostra quantos documentos novos serão lidos, e quantos são PDF e XML. Nenhum arquivo foi aberto até aqui.
+  </Step>
+  <Step title="Confirme">
+    Clique em **Ler** e o número de documentos, ou em **Cancelar**. Cada arquivo aberto fica no registro de acessos.
+  </Step>
+  <Step title="Aguarde a leitura">
+    A faixa mostra **Lendo as notas**. A leitura segue no servidor, mesmo se você sair da tela. Cada projeto tem uma leitura por vez: se outra pessoa já pediu, você acompanha a dela.
+  </Step>
+</Steps>
+
+### Depois da leitura
+
+Quando a leitura termina, a **validação roda sozinha**, cerca de um minuto e meio depois. Você não precisa clicar em **Revalidar**.
+
+<Warning>
+  **Nota lida não é título validado.** A leitura só traz os dados da nota. O título ainda precisa passar nos três cruzamentos.
+</Warning>
+
+### O que quer dizer cada contagem
+
+| Na faixa | O que aconteceu | O que fazer |
+|---|---|---|
+| **lida em parte** | Algum campo não foi lido com segurança. O app deixa o campo vazio, não adivinha. | Veja o campo que faltou em **Por que não validou**. Se houver, peça o XML da nota. |
+| **sem texto (PDF de imagem)** | O PDF é uma foto ou digitalização. O app não lê imagem. | Peça o XML ou o PDF original da nota. |
+| **que não abre** | O arquivo está corrompido, tem senha ou passa do limite de tamanho (10 MB) ou de páginas (20 no PDF). Também aparece quando o leitor falha. | Peça outro arquivo da nota. |
+| **com dois valores no mesmo campo** | O arquivo traz dois valores diferentes para o mesmo campo. | Confira a nota e peça o arquivo certo. |
+| **com outra chave** | O arquivo é de outra nota. | Confira qual arquivo foi carregado para a nota. |
+| **sem o arquivo** | O arquivo cadastrado não foi encontrado. | Peça a carga do arquivo de novo. |
+| **com arquivo diferente do carregado** | O arquivo mudou depois da carga. | Peça a carga do arquivo de novo. |
+
+Em geral, essas notas **não contam** na validação, e o título segue pendente. A exceção é a nota lida em parte em que só faltou o número: o app usa o número que está dentro da chave.
+
+<Tip>
+  Quando a mesma nota tem XML e PDF, o app dá preferência ao **XML**.
+</Tip>
+
+## Problemas comuns
+
+<AccordionGroup>
+  <Accordion title="O botão Ler DANFE não aparece">
+    Há três motivos: você não é da equipe interna, não há nota nova a ler ou já existe uma leitura em curso. Neste último caso, a faixa mostra **Lendo as notas**.
+  </Accordion>
+  <Accordion title="Carreguei notas novas e o resultado não mudou">
+    Carregar o arquivo não faz a leitura. Vá à aba **Documentos** e clique em **Ler DANFE**. A validação roda sozinha depois.
+  </Accordion>
+  <Accordion title="A faixa diz que a última leitura parou antes do fim">
+    O que já foi lido fica guardado. Clique em **Ler DANFE** de novo para ler o que falta. Uma leitura que parou no meio não dispara a validação.
+  </Accordion>
+  <Accordion title="O título mostra Nota lida depois desta validação">
+    A rodada que você está vendo é anterior à leitura. Aguarde a próxima validação ou clique em **Revalidar**.
+  </Accordion>
+  <Accordion title="A nota foi lida, mas o título segue pendente">
+    Abra o título e veja qual cruzamento está pendente. Pode faltar a consulta à SEFAZ ou o CNAB da data, e não a nota.
+  </Accordion>
+  <Accordion title="A DANFE e o XML não abrem para mim">
+    Os arquivos da nota só abrem para a equipe interna. O resultado da validação continua visível.
+  </Accordion>
+</AccordionGroup>
+
+## Por onde continuar
+
+<Columns cols={2}>
+  <Card title="Upload de arquivos" icon="upload" href="/securitizacao/upload">
+    Enviar o CNAB que a validação compara com os termos.
+  </Card>
+  <Card title="Investigação e checagens" icon="magnifying-glass" href="/securitizacao/investigacao">
+    Conferir a qualidade dos dados do CNAB.
+  </Card>
+</Columns>
