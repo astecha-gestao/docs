@@ -21,6 +21,36 @@ A lista de deals, com busca por nome. As colunas trazem a identificação do dea
 
 Para cadastrar ou editar, clique em **Cadastrar / editar deals**.
 
+## Fórmulas de LTV e cobertura
+
+No **Cadastro do Controller**, abra o deal, clique em **Editar** e vá até **Fórmulas dos indicadores**.
+
+<Steps>
+  <Step title="Comece por um modelo">
+    Em **Usar modelo**, escolha uma fórmula pronta de LTV ou de cobertura. Ela preenche o campo, e você pode ajustar.
+  </Step>
+  <Step title="Confira o valor antes de salvar">
+    **Ver prévia** mostra, na última data-base processada, o valor com a fórmula atual e com a nova. A prévia não grava nada.
+  </Step>
+  <Step title="Salve e reprocesse">
+    Depois de salvar, a série do deal só muda com o reprocessamento. O botão **Reprocessar última data-base** aparece no aviso.
+  </Step>
+</Steps>
+
+Uma fórmula que não calcula é recusada, com o motivo embaixo do campo: por exemplo, um nome que não existe.
+
+A prévia e o reprocessamento pedem acesso ao **Servicer Hub**. Sem ele, os modelos continuam disponíveis.
+
+### Custo a incorrer da obra
+
+As fórmulas de LTV e de cobertura aceitam o nome `CONSTRUCTION_COST_TO_COMPLETE`: quanto falta gastar para concluir as obras do deal, na fração cedida, pelos relatórios publicados no Construction.
+
+- Se falta o relatório de **alguma** obra, a razão que usa esse nome fica vazia. Ela nunca é calculada com zero.
+- Nos meses projetados, o LTV repete o último valor conhecido.
+- Um relatório publicado depois do processamento só entra quando você reprocessa.
+
+{/* PRINT: servicer/registry/passo-02: fórmulas na edição do deal, com a prévia aberta */}
+
 ## Aba Projetos
 
 A lista de projetos, com busca e filtro por deal. As colunas: **Projeto**, **Deal**, **Nome**, **Tipo de ativo**, **CNPJ**, **Endereço**, **CEP**, **Cidade**, **UF**, **Lançamento**, **Entrega**, **Registro** e **% cedido**.

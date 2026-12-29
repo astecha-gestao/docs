@@ -33,6 +33,17 @@ A **Operação** (Operation, antes chamada Análise do deal) é a análise de cr
   Se aparecer o **Aviso sobre os dados do passivo**, algum número da dívida usou uma fonte alternativa: por exemplo, a CETIP sem integralização no mês ou atrás da posição dos fundos. Leia o aviso antes de usar o LTV e a cobertura daquele mês.
 </Warning>
 
+## Obrigações do deal
+
+Quando você tem acesso ao **Obligations**, o quadro **Obrigações** aparece acima das abas e vale para todas elas. Ele mostra a situação **de hoje** das obrigações do deal: não muda com o filtro **Data-base**.
+
+- No topo, quantas obrigações estão em cada situação (descumprida, atrasada, pendente, sem apuração) e o **próximo vencimento**.
+- Embaixo, a lista do que pede atenção: as descumpridas, as atrasadas e as pendentes com vencimento passado.
+- Uma obrigação descumprida no período anterior continua marcada, com o mês, mesmo que o período novo ainda esteja pendente.
+- **Ver todas** lista o restante. **Abrir no Obligations** leva ao deal naquele app, onde a apuração é feita.
+
+{/* PRINT: servicer/deal-analysis-geral/passo-05: quadro Obrigações com uma descumprida e uma atrasada */}
+
 ## Resumo do mês
 
 A faixa do topo mostra os números da data-base em quatro grupos:
@@ -46,7 +57,29 @@ A faixa do topo mostra os números da data-base em quatro grupos:
 
 No **Índice de cobertura** e no **LTV (subordinado)**, o Hub mostra a conta feita naquele mês com a fórmula do deal.
 
+Se a fórmula usa o [custo a incorrer da obra](/servicer/registry#custo-a-incorrer-da-obra) e falta o número de alguma obra, um aviso acima dos indicadores diz de qual obra é, e a razão aparece vazia.
+
 Logo abaixo, o bloco recolhível **Séries e quantidades** lista as séries do deal (código do título, senioridade, indexador, taxa, emissão e vencimento) e as quantidades **Integralizado**, **Emitido** e **Em carteira dos fundos**.
+
+## Razões do contrato
+
+Quando o **Obligations** tem as razões de garantia do deal cadastradas, o quadro **Razões do contrato** aparece logo abaixo dos indicadores. Cada linha é uma razão escrita no contrato.
+
+| Coluna | O que mostra |
+| --- | --- |
+| **Obrigação** | A obrigação e a cláusula. Clique para abrir o deal no Obligations. |
+| **Razão** | Cobertura, LTV ou lastro ÷ dívida, a série (sênior, mezanino ou subordinada) e a base da dívida. |
+| **Contrato** | O mínimo ou o máximo exigido. |
+| **Apurado** | O valor da série do deal na **Data-base**. |
+| **Folga** | Quanto sobra ou falta, em pontos percentuais. A linha fica vermelha quando falta. |
+
+- Sem valor na data-base, a linha mostra **—** e o motivo, como série sem saldo devedor ou deal sem fórmula.
+- Durante a carência, a coluna **Folga** mostra até quando ela vale.
+- O quadro não diz se a obrigação foi cumprida: a situação oficial é a do quadro **Obrigações**.
+
+Nos gráficos de **Pagamentos e cobertura** e de **NAV**, o mínimo de cobertura e o LTV máximo do contrato aparecem como uma linha tracejada. A linha usa a dívida toda (subordinada), na **Base do passivo** escolhida.
+
+{/* PRINT: servicer/deal-analysis-geral/passo-06: quadro Razões do contrato com uma razão abaixo do mínimo */}
 
 ## NAV e LTV
 
