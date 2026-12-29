@@ -61,6 +61,26 @@ Se a fórmula usa o [custo a incorrer da obra](/servicer/registry#custo-a-incorr
 
 Logo abaixo, o bloco recolhível **Séries e quantidades** lista as séries do deal (código do título, senioridade, indexador, taxa, emissão e vencimento) e as quantidades **Integralizado**, **Emitido** e **Em carteira dos fundos**.
 
+## Razões do contrato
+
+Quando o **Obligations** tem as razões de garantia do deal cadastradas, o quadro **Razões do contrato** aparece logo abaixo dos indicadores. Cada linha é uma razão escrita no contrato.
+
+| Coluna | O que mostra |
+| --- | --- |
+| **Obrigação** | A obrigação e a cláusula. Clique para abrir o deal no Obligations. |
+| **Razão** | Cobertura, LTV ou lastro ÷ dívida, a série (sênior, mezanino ou subordinada) e a base da dívida. |
+| **Contrato** | O mínimo ou o máximo exigido. |
+| **Apurado** | O valor da série do deal na **Data-base**. |
+| **Folga** | Quanto sobra ou falta, em pontos percentuais. A linha fica vermelha quando falta. |
+
+- Sem valor na data-base, a linha mostra **—** e o motivo, como série sem saldo devedor ou deal sem fórmula.
+- Durante a carência, a coluna **Folga** mostra até quando ela vale.
+- O quadro não diz se a obrigação foi cumprida: a situação oficial é a do quadro **Obrigações**.
+
+Nos gráficos de **Pagamentos e cobertura** e de **NAV**, o mínimo de cobertura e o LTV máximo do contrato aparecem como uma linha tracejada. A linha usa a dívida toda (subordinada), na **Base do passivo** escolhida.
+
+{/* PRINT: servicer/deal-analysis-geral/passo-06: quadro Razões do contrato com uma razão abaixo do mínimo */}
+
 ## NAV e LTV
 
 - **NAV e LTV** compara o que o deal tem (recebíveis e estoque) com o que ele deve (o saldo devedor do CRI). O LTV mostra quanto do lastro a dívida consome. O NAV é o colchão que sobra: **Recebíveis** + **Estoque** − **Saldo de obra** − **Saldo devedor**. O quadro **Lastro por projeto** abre o lastro em cada projeto.
